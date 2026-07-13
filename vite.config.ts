@@ -94,7 +94,7 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
         // @onekeyfe/hd-core 与 @metamask/utils 依赖 lodash 但未声明，需显式解析避免打包后出现裸 import
         lodash: resolve(__dirname, 'node_modules/lodash/lodash.js'),
       },
-      dedupe: ['lodash'],
+      dedupe: ['react', 'react-dom', 'lodash'],
     },
     define: {
       __ADDRESSES_ENV_BRANCH__: JSON.stringify(envBranch),
@@ -162,9 +162,7 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
               if (id.includes('/lodash/') || id.endsWith('/lodash.js')) {
                 return 'vendor'
               }
-              if (id.includes('@onekeyfe/')) {
-                return 'onekey-hardware'
-              }
+              // @onekeyfe 单独拆包会与 react-vendor/vendor 形成循环依赖，导致 React.createContext 报错
               // 默认归类到 vendor
               return 'vendor'
             }
