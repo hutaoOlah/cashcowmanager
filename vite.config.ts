@@ -3,6 +3,7 @@ import viteReact from '@vitejs/plugin-react'
 import { imagetools } from 'vite-imagetools'
 import viteCompression from 'vite-plugin-compression'
 import { visualizer } from 'rollup-plugin-visualizer'
+import { nodePolyfills } from 'vite-plugin-node-polyfills'
 
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite'
 import { dirname, resolve } from 'node:path'
@@ -55,6 +56,13 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
 
   return {
     plugins: [
+      nodePolyfills({
+        include: ['buffer'],
+        globals: {
+          Buffer: true,
+          global: true,
+        },
+      }),
       TanStackRouterVite({ autoCodeSplitting: true }),
       viteReact(),
       imagetools({
@@ -93,8 +101,9 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
         '@addresses': aliasPath,
         // @onekeyfe/hd-core 与 @metamask/utils 依赖 lodash 但未声明，需显式解析避免打包后出现裸 import
         lodash: resolve(__dirname, 'node_modules/lodash/lodash.js'),
+        buffer: resolve(__dirname, 'node_modules/buffer/index.js'),
       },
-      dedupe: ['react', 'react-dom', 'lodash'],
+      dedupe: ['react', 'react-dom', 'lodash', 'buffer'],
     },
     define: {
       __ADDRESSES_ENV_BRANCH__: JSON.stringify(envBranch),
@@ -182,6 +191,7 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
         'react',
         'react-dom',
         'lodash',
+        'buffer',
         '@reown/appkit',
         'wagmi',
         'viem',
