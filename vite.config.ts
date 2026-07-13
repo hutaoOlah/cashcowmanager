@@ -91,7 +91,10 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
         '@thridPart': resolve(__dirname, './thridPart'),
         // 根据 git 分支(main/test/dev)自动指向不同的地址配置文件
         '@addresses': aliasPath,
+        // @onekeyfe/hd-core 与 @metamask/utils 依赖 lodash 但未声明，需显式解析避免打包后出现裸 import
+        lodash: resolve(__dirname, 'node_modules/lodash/lodash.js'),
       },
+      dedupe: ['lodash'],
     },
     define: {
       __ADDRESSES_ENV_BRANCH__: JSON.stringify(envBranch),
@@ -156,6 +159,9 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
               if (id.includes('@solana') || id.includes('@metamask')) {
                 return 'wallet-extra-vendor'
               }
+              if (id.includes('/lodash/') || id.endsWith('/lodash.js')) {
+                return 'vendor'
+              }
               if (id.includes('@onekeyfe/')) {
                 return 'onekey-hardware'
               }
@@ -177,6 +183,7 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
       include: [
         'react',
         'react-dom',
+        'lodash',
         '@reown/appkit',
         'wagmi',
         'viem',
