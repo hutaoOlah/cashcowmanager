@@ -977,11 +977,10 @@ export function usePendingReferralRewards(){
 
 
 export function useAdministatorV3Positions(){
-  const {address} = useAppKitAccount()
   const chainID = useChainId()
   
   async function queryFn(){
-    if (!address || !chainID){
+    if (!chainID){
       return null
     }
     try {
@@ -990,7 +989,7 @@ export function useAdministatorV3Positions(){
         functionName:'getPositionAmounts',
         args:[]
       }) as bigint[]
-      
+
       return {
         amount:Number(formatUnits(result[0],18)).minus(0.1)
       }
@@ -1000,9 +999,9 @@ export function useAdministatorV3Positions(){
   }
 
   return useQuery({
-    queryKey: ['useAdministatorV3Positions', address],
+    queryKey: ['useAdministatorV3Positions', chainID],
     queryFn: queryFn,
-    enabled: !!address && !!chainID,
+    enabled: !!chainID,
     refetchInterval: RefreshConfig.interval_1m,
   });
 }

@@ -156,6 +156,9 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
               if (id.includes('@solana') || id.includes('@metamask')) {
                 return 'wallet-extra-vendor'
               }
+              if (id.includes('@onekeyfe/')) {
+                return 'onekey-hardware'
+              }
               // 默认归类到 vendor
               return 'vendor'
             }
@@ -171,7 +174,16 @@ export default defineConfig((_env: ConfigEnv): UserConfig => {
       },
     },
     optimizeDeps: {
-      include: ['react', 'react-dom', '@reown/appkit', 'wagmi', 'viem'],
+      include: [
+        'react',
+        'react-dom',
+        '@reown/appkit',
+        'wagmi',
+        'viem',
+        '@onekeyfe/hd-common-connect-sdk',
+        '@onekeyfe/hd-core',
+        '@onekeyfe/hd-shared',
+      ],
     },
   }
 })
