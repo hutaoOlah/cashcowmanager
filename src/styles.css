@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply m-0;
+  font-family: 'FontBold', 'FontSemiBold', 'FontMedium', 'FontRegular';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/**
+  100  Thin
+  200 - Extra Light (Ultra Light)
+  300 - Light
+  400 - Regular (Normal、Book、Roman)
+  500 - Medium
+  600 - Semi Bold (Demi Bold)
+  700 - Bold
+  800 - Extra Bold (Ultra Bold)
+  900 - Black (Heavy)
+
+  TTF		  truetype	              .ttf
+  OTF		  opentype	              .otf .ttf
+  WOFF 	  woff	                  .woff
+  WOFF2	  woff2	                  .woff2
+  EOT	    embedded-opentype	      .eot
+  SVG 	  svg	                    .svg
+  SVGZ	  svg                     .svgz
+*/
+
+
+@font-face {
+  font-family: 'FontBold';
+  font-weight: 700;
+  font-style: normal;
+  src: url("/fonts/Bold.otf") format('opentype');
+}
+@font-face {
+  font-family: 'FontSemiBold';
+  font-weight: 600;
+  font-style: normal;
+  src: url("/fonts/SemiBold.otf") format('opentype');
+}
+@font-face {
+  font-family: 'FontMedium';
+  font-weight: 500;
+  font-style: normal;
+  src: url("/fonts/Medium.otf") format('opentype');
+}
+@font-face {
+  font-family: 'FontRegular';
+  font-weight: 400;
+  font-style: normal;
+  src: url("/fonts/Regular.otf") format('opentype');
+}
+@font-face {
+  font-family: 'FontLight';
+  font-weight: 300;
+  font-style: normal;
+  src: url("/fonts/Light.otf") format('opentype');
+}
+
+
+html,
+body,
+#root {
+  -webkit-overflow-scrolling:touch;
+  margin: 0;
+  font-size: 16px;
+  background: #000;
+  @media (min-width: 768px)  {
+    font-size: 11px;
+  };
+  @media (min-width: 1080px)  {
+    font-size: 12px;
+  };
+  @media (min-width: 1160px)  {
+    font-size: 13px;
+  };
+  @media (min-width: 1240px)  {
+    font-size: 14px;
+  };
+  @media (min-width: 1320px)  {
+    font-size: 15px;
+  };
+  @media (min-width: 1440px)  {
+    font-size: 16px;
+  };
+
+}
+
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+  background: transparent;
+  /* Firefox */
+  scrollbar-width: none;
+  
+  /* IE 10+ */
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+  appearance: textfield;
+}
+/* Chrome, Safari, Edge */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.scroll-hidden-bar {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-hidden-bar::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
+}
+#nprogress .bar {
+  background: #FED02E !important;
+}
+
+
+/* body {
+  --sb-track-color: #232E33;
+  --sb-thumb-color: #af6ba0;
+  --sb-size: 6px;
+}
+
+body::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 3px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 3px;
+  
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+} */

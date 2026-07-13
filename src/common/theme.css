@@ -1,0 +1,48 @@
+/*
+1.0        	  FF	100%
+0.95	        F2	95%
+0.9	          E6	90%
+0.85	        D9	85%
+0.8	          CC	80%
+0.75	        BF	75%
+0.7	          B3	70%
+0.65	        A6	65%
+0.6           99	60%
+0.55	        8C	55%
+0.5	          80	50%
+0.45	        73	45%
+0.4	          66	40%
+0.35	        59	35%
+0.3	          4D	30%
+0.25	        40	25%
+0.2	          33	20%
+0.15	        26	15%
+0.1	          1A	10%
+0.05	        0D	5%
+0.0         	00	0%
+*/
+:root {
+
+  --bg:#ffffff;
+  --primary: #FCD740;
+  --primary-80:#FCD74080;
+  --secondary:#FF9AB1;
+  --secondary-80:#FF9AB180;
+  --disable:#444B5F;
+  --disable-text:#818BA4;
+  --loading:#FCD74080;
+  --normal:#B5BDCA;
+  --border:#444B5F;
+  
+
+
+
+  --color-error: #E94A40;
+  --color-confirm:#2ECBFF;
+  --color-warning: #fac20a;
+  --color-srccess: #2CD56A;
+}
+
+[data-theme = 'dark'] {
+  --bg-color:purple
+}
